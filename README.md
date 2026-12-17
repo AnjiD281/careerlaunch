@@ -17,7 +17,7 @@ Python
 FastAPI
 
 Database
-MySQL
+PostgreSQL
 
 SQLAlchemy
 
@@ -32,5 +32,5 @@ frontend/ - Frontend application
 docs/ - Project documentation
 
 Author
-Your Name
+Devalla Anji
 </CodeBlock>
