@@ -9,3 +9,4 @@ app = FastAPI(
 
 app.include_router(genereal_router)
 app.include_router(application_router)
+

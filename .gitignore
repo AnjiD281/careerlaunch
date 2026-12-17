@@ -7,6 +7,10 @@ venv/
 # Environment variables
 .env
 .env.*
+!.env.example
+
+# Python build artifacts
+*.egg-info/
 
 # Node
 node_modules/
