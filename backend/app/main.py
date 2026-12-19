@@ -1,4 +1,9 @@
 from fastapi import FastAPI, status
+
+# Import models so SQLAlchemy registers all tables
+from app.models.job_application import JobApplication
+from app.models.user import User
+
 from app.routers.application import router as application_router
 from app.routers.general import router as genereal_router
 app = FastAPI(
