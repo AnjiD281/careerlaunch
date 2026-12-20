@@ -1,10 +1,18 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime, date
+from typing import Literal
 
 class Application(BaseModel):
     company_name : str
     job_title : str
-    status : str = "Applied"
+    status : Literal[
+        "Applied",
+        "Shortlisted",
+        "Interview",
+        "Selected",
+        "Rejected",
+        "Withdrawn"
+    ] = "Applied"
     job_type : str |None=None
     location : str | None=None
     job_url : str | None=None
@@ -24,4 +32,11 @@ class ApplicationResponse(BaseModel):
     created_at : datetime
 
 class ApplicationUpdate(BaseModel):
-    status: str | None=None
+    status: Literal[
+        "Applied",
+        "Shortlisted",
+        "Interview",
+        "Selected",
+        "Rejected",
+        "Withdrawn"
+    ] | None = None

@@ -1,4 +1,4 @@
-from app.database.session import SessionLocal
+from app.database.session import SessionLocal, TestSessionLocal
 
 def get_db():
     db = SessionLocal()

@@ -23,3 +23,14 @@ DATABASE_URL = URL.create(
 )
 
 engine = create_engine(DATABASE_URL, echo=True)
+
+TEST_DATABASE_URL = URL.create(
+    drivername="postgresql+psycopg",
+    username=DB_USER,
+    password=DB_PASSWORD,
+    host=DB_HOST,
+    database="careerlaunch_test_db",
+    port=int(DB_PORT)
+)
+
+test_engine = create_engine(TEST_DATABASE_URL, echo=True)
