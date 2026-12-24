@@ -1,10 +1,13 @@
 from fastapi import APIRouter, status, Depends, HTTPException
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from app.schemas.application import(
     Application, ApplicationResponse,ApplicationUpdate)
 from app.database.dependencies import get_db
 from app.models.job_application import JobApplication
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from app.security.dependencies import get_current_user
+from app.models.user import User
 
 router = APIRouter()
 
@@ -13,9 +16,10 @@ router = APIRouter()
          status_code=status.HTTP_201_CREATED)
 def create_application(
     application:Application,
-    db: Session = Depends(get_db)):
+    db: Session = Depends(get_db),
+    current_user : User = Depends(get_current_user)):
     new_application = JobApplication(
-        user_id=1,
+        user_id=current_user.id,
         company_name=application.company_name,
         job_title=application.job_title,
         status=application.status,
@@ -37,9 +41,10 @@ def create_application(
 
 @router.get("/applications",
             response_model=list[ApplicationResponse])
-def get_applications(db: Session = Depends(get_db)):
+def get_applications(db: Session = Depends(get_db),
+                     current_user : User = Depends(get_current_user)):
 
-    query = select(JobApplication).where(JobApplication.user_id==1)
+    query = select(JobApplication).where(JobApplication.user_id==current_user.id)
 
     result = db.execute(query)
     applications = result.scalars().all()
@@ -52,11 +57,11 @@ def get_applications(db: Session = Depends(get_db)):
 )
 def get_application(
     application_id: int,
-    db: Session = Depends(get_db)
-):
+    db: Session = Depends(get_db),
+    current_user :User =Depends(get_current_user)):
     query = select(JobApplication).where(
         JobApplication.id == application_id,
-        JobApplication.user_id == 1
+        JobApplication.user_id==current_user.id
     )
 
     result = db.execute(query)
@@ -76,9 +81,10 @@ def get_application(
 def update_application(
     application_id : int,
     application_data : ApplicationUpdate,
-    db: Session = Depends(get_db)):
+    db: Session = Depends(get_db),
+    current_user : User = Depends(get_current_user)):
 
-    query = select(JobApplication).where(JobApplication.id == application_id,JobApplication.user_id == 1)
+    query = select(JobApplication).where(JobApplication.id == application_id,JobApplication.user_id==current_user.id)
 
     result = db.execute(query)
     application = result.scalars().first()
@@ -113,9 +119,10 @@ def update_application(
     status_code = status.HTTP_204_NO_CONTENT)
 def delete_application(
     application_id : int,
-    db: Session = Depends(get_db)):
+    db: Session = Depends(get_db),
+    current_user : User = Depends(get_current_user)):
 
-    query = select(JobApplication).where(JobApplication.id == application_id, JobApplication.user_id == 1)
+    query = select(JobApplication).where(JobApplication.id == application_id, JobApplication.user_id==current_user.id)
 
     result = db.execute(query)
     application = result.scalars().first()

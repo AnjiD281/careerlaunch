@@ -32,6 +32,9 @@ class ApplicationResponse(BaseModel):
     created_at : datetime
 
 class ApplicationUpdate(BaseModel):
+    company_name: str | None = None
+    job_title: str | None = None
+
     status: Literal[
         "Applied",
         "Shortlisted",
@@ -40,3 +43,7 @@ class ApplicationUpdate(BaseModel):
         "Rejected",
         "Withdrawn"
     ] | None = None
+
+    job_type: str | None = None
+    location: str | None = None
+    job_url: str | None = None

@@ -6,6 +6,8 @@ from app.database.connection import test_engine
 from app.database.dependencies import get_db
 from app.models.user import User
 from app.models.job_application import JobApplication
+from app.security.password import hash_password
+from app.security.token import create_access_token
 
 
 @pytest.fixture(scope="session")
@@ -34,7 +36,7 @@ def override_database(setup_test_database):
             id=1,
             full_name="Test User",
             email="test@example.com",
-            hashed_password="test_password"
+            hashed_password=hash_password("test_password")
         )
     )
     db.commit()
@@ -51,3 +53,11 @@ def override_database(setup_test_database):
     db.close()
     transaction.rollback()
     connection.close()
+
+@pytest.fixture
+def auth_headers():
+    token = create_access_token(data={"sub": "1"})
+
+    return {
+        "Authorization": f"Bearer {token}"
+    }
